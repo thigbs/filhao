@@ -147,6 +147,11 @@ label.f{display:block;font-weight:600;font-size:15px;color:var(--mut);margin:18p
 .err{color:#ff3b30;font-weight:600;font-size:14px;min-height:20px;margin:8px 0 0}
 @media(prefers-reduced-motion:reduce){.bar{transition:none}}
 @media(max-width:560px){.info .wrap{grid-template-columns:minmax(0,1fr)}.seg.t3{grid-template-columns:repeat(3,minmax(0,1fr))}.it{grid-template-columns:minmax(0,1fr) 84px}.it img{width:84px;height:84px;border-radius:16px}}
+.pix{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(50,188,173,.12);border:1px solid rgba(50,188,173,.35)}
+.pix .pk{display:flex;flex-direction:column}.pix small{font-size:13px;color:var(--mut)}.pix b{font-size:17px;letter-spacing:.2px}
+.pix button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;background:#32bcad;color:#fff;cursor:pointer;flex:none}
+.pix.hid,.pixn.hid{display:none}
+.pixn{font-size:13px;color:var(--mut);margin:6px 2px 0}
 </style>
 </head>
 <body>
@@ -222,6 +227,7 @@ label.f{display:block;font-weight:600;font-size:15px;color:var(--mut);margin:18p
   </div>
   <label class="f">Pagamento</label>
   <div class="seg t3"><label><input type="radio" name="pay" value="Pix" checked><span>Pix</span></label><label><input type="radio" name="pay" value="Cartão"><span>Cartão</span></label><label><input type="radio" name="pay" value="Dinheiro"><span>Dinheiro</span></label></div>
+  <div id="pixBox" class="pix"><span class="pk"><small>Chave Pix (CNPJ)</small><b>56.965.014/0001-02</b></span><button type="button" id="pixCp">Copiar</button></div><p class="pixn" id="pixN">Depois de pagar, manda o comprovante na conversa do pedido.</p>
   <div id="trocoBox" class="hid"><label class="f" for="cTroco">Troco pra quanto?</label><input type="text" id="cTroco" inputmode="decimal" placeholder="Ex.: 50"></div>
   <p class="err" id="cErr"></p>
   <a class="btn bz" id="cSend" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:6px">Enviar pedido no WhatsApp</a>
@@ -284,18 +290,17 @@ const C=[
  {id:'bebidas',tb:'Bebidas',n:'Bebidas',d:'',it:[
   {n:'Água mineral 500 ml',d:'Sem gás.',p:4,img:'agua'},
   {n:'Água com gás',d:'',p:5,img:'agua-gas'},
-  {n:'Coca-Cola lata 350 ml',d:'',p:7,img:'coca'},
-  {n:'Coca-Cola Zero lata 350 ml',d:'',p:7,img:'coca-zero'},
-  {n:'Guaraná Antarctica lata 350 ml',d:'',p:7,img:'guarana'},
-  {n:'Guaraná Antarctica Zero lata 350 ml',d:'',p:7,img:'guarana-zero'},
-  {n:'Fanta Uva lata 350 ml',d:'',p:7,img:'fanta-uva'},
-  {n:'Fanta Laranja lata 350 ml',d:'',p:7,img:'fanta-laranja'},
-  {n:'Itubaína Original lata 350 ml',d:'',p:7,img:'tubaina'},
-  {n:'Schweppes Citrus lata 350 ml',d:'',p:7,img:'schweppes'},
-  {n:'Sprite lata 350 ml',d:'',p:7,img:'sprite'},
-  {n:'Pepsi Twist Black lata 350 ml',d:'',p:7,img:'pepsi-twist'},
-  {n:'Tônica Antarctica lata 350 ml',d:'',p:7,img:'tonica'},
-  {n:'Coca-Cola 600 ml',d:'',p:10,img:'coca-600'},
+  {n:'Coca-Cola lata 350 ml',d:'',p:8,img:'coca'},
+  {n:'Coca-Cola Zero lata 350 ml',d:'',p:8,img:'coca-zero'},
+  {n:'Guaraná Antarctica lata 350 ml',d:'',p:8,img:'guarana'},
+  {n:'Guaraná Antarctica Zero lata 350 ml',d:'',p:8,img:'guarana-zero'},
+  {n:'Fanta Uva lata 350 ml',d:'',p:8,img:'fanta-uva'},
+  {n:'Fanta Laranja lata 350 ml',d:'',p:8,img:'fanta-laranja'},
+  {n:'Itubaína Original lata 350 ml',d:'',p:8,img:'tubaina'},
+  {n:'Schweppes Citrus lata 350 ml',d:'',p:8,img:'schweppes'},
+  {n:'Sprite lata 350 ml',d:'',p:8,img:'sprite'},
+  {n:'Tônica Antarctica lata 350 ml',d:'',p:8,img:'tonica'},
+  {n:'Coca-Cola 600 ml',d:'',p:12,img:'coca-600'},
   {n:'Coca-Cola 2 L',d:'',p:20,img:'coca-2l'},
   {n:'Suco de laranja (copo)',d:'',p:15,img:'suco-laranja'},
   {n:'Suco de limão (copo)',d:'',p:10,img:'suco-limao'},
@@ -306,8 +311,7 @@ const C=[
   {n:'Caipirinha de kiwi',d:'',v:[['Saquê ou cachaça',20],['Com vodka',27]],img:'caipirinha-kiwi'},
   {n:'Xeque Mate lata',d:'Mate, rum, guaraná e limão.',p:15,img:'xeque-mate'},
   {n:'51 Ice Limão',d:'',p:10,img:'51-ice'},
-  {n:'Skol Beats Senses lata 269 ml',d:'',p:8,img:'skol-beats'},
-  {n:'Skol Beats Senses long neck',d:'',p:10,img:'beats-long'}]},
+  {n:'Skol Beats Senses lata 269 ml',d:'',p:8,img:'skol-beats'}]},
  {id:'cervejas',tb:'Cervejas',n:'Cervejas',d:'Venda proibida para menores de 18 anos.',it:[
   {h:'Latas'},
   {n:'Skol lata 269 ml',d:'',p:7,img:'skol'},
@@ -323,7 +327,7 @@ const C=[
   {n:'Corona Extra long neck',d:'',p:12,img:'corona'},
   {h:'Garrafas'},
   {n:'Original garrafa 300 ml',d:'',p:8,img:'original-300'},
-  {n:'Original 600 ml',d:'',p:16,img:'original'},
+  {n:'Original 600 ml',d:'',p:18,img:'original'},
   {n:'Heineken 600 ml',d:'',p:20,img:'heineken-600'}]}
 ];
 const ADD=[['Hambúrguer smash 80 g',7],['Hambúrguer 130 g',9],['Hambúrguer 180 g',12],['Carne desfiada',12],['Bacon',5],['Cebola caramelizada',7],['Onion rings',7],['Alho crocante',5],['Ovo',5],['Queijo mussarela',4],['Queijo cheddar',4],['Alface',2],['Tomate',2],['Cebola roxa',2],['Picles',4]];
@@ -343,6 +347,7 @@ function drawMenu(){
 const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.tab').forEach(t=>{const on=t.getAttribute('href')==='#'+e.target.id;t.classList.toggle('on',on);if(on)t.scrollIntoView({block:'nearest',inline:'center'})})}})},{rootMargin:'-80px 0px -60% 0px'});
 function watch(){spy.disconnect();document.querySelectorAll('.cat').forEach(s=>spy.observe(s))}
 
+const OBS={premium:'Ex.: sem cebola, ponto da carne',tradicional:'Ex.: sem cebola, ponto da carne',smash:'Ex.: sem cebola, sem picles',vegetariana:'Ex.: sem cebola, sem tomate',porcoes:'Ex.: pouco sal, molho à parte',acai:'Ex.: complementos separados',sorvetes:'Ex.: sabor de preferência',sobremesas:'Ex.: sem calda',bebidas:'Ex.: com gelo, sem canudo',drinks:'Ex.: pouco açúcar, sem gelo',cervejas:'Ex.: bem gelada'};
 let cur=null,q=1,last=null;
 function show(id){last=document.activeElement;$(id).classList.add('on');document.body.classList.add('lock');$(id).querySelector('.x').focus()}
 function hide(){document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));document.body.classList.remove('lock');last&&last.focus&&last.focus()}
@@ -360,7 +365,7 @@ function openItem(ci,ii){
   if(x.acai)h+=`<label class="f" id="cmpL"></label><div class="opts" id="cmpG">${CMP.map(o=>`<label class="opt"><input type="checkbox" name="cmp" value="${o}"><span>${o}</span></label>`).join('')}</div><label class="f" id="fruL"></label><div class="opts" id="fruG">${FRU.map(o=>`<label class="opt"><input type="checkbox" name="fru" value="${o}"><span>${o}</span></label>`).join('')}</div>`;
   if(x.add)h+=`<label class="opt combo"><input type="checkbox" id="iCombo"><span><b>Transformar em combo</b><small>Batata P + refri lata 350 ml + brinde: casquinha de 1 bola</small></span><em>+ ${brl(COMBO)}</em></label><details class="adds"><summary>Adicionais</summary><div class="opts">${ADD.map((o,k)=>`<label class="opt"><input type="checkbox" name="ad" value="${k}"><span>${o[0]}</span><em>+ ${brl(o[1])}</em></label>`).join('')}</div></details>`;
   $('iPick').innerHTML=h;$('iErr').textContent='';
-  $('iObs').value='';upItem();show('ovItem');
+  $('iObs').value='';$('iObs').placeholder=OBS[C[ci].id]||'Ex.: alguma preferência';upItem();show('ovItem');
 }
 const vi=()=>{const r=document.querySelector('input[name=iv]:checked');return r?+r.value:-1};
 function limits(){const v=cur.v[vi()];return {c:v[2],f:v[3]}}
@@ -397,12 +402,15 @@ function drawCart(){
 }
 $('cList').addEventListener('click',e=>{const m=e.target.closest('[data-m]'),p=e.target.closest('[data-p]');if(m){const i=+m.dataset.m;cart[i].q--;if(!cart[i].q)cart.splice(i,1)}if(p)cart[+p.dataset.p].q++;if(m||p){drawMenu();watch();drawCart()}});
 $('openCart').onclick=()=>show('ovCart');
+$('pixCp').onclick=()=>{const k='56965014000102',b=$('pixCp'),ok=()=>{b.textContent='Copiado!';setTimeout(()=>b.textContent='Copiar',2000)};
+  if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(k).then(ok,()=>{});else{const t=document.createElement('textarea');t.value=k;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}};
 const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
 function link(){
   const mode=val('mode'),pay=val('pay');
   $('addrBox').classList.toggle('hid',mode!=='Entrega');
   $('mesaBox').classList.toggle('hid',mode!=='Local');
   $('trocoBox').classList.toggle('hid',pay!=='Dinheiro');
+  $('pixBox').classList.toggle('hid',pay!=='Pix');$('pixN').classList.toggle('hid',pay!=='Pix');
   const L=cart.map(x=>`• ${x.q}x ${x.n} — ${brl(x.u*x.q)}`+(x.o&&x.o.length?x.o.map(t=>`\n   ${t}`).join(''):'')+(x.obs?`\n   Obs.: ${x.obs}`:'')).join('\n');
   let m=`Olá, Filhão! Quero fazer um pedido:\n\n${L}\n\n*Total: ${brl(total())}*\n\nNome: ${$('cName').value.trim()}\n${mode==='Entrega'?'*ENTREGA* em: '+$('cAddr').value.trim():mode==='Local'?'*COMER NO LOCAL* · Mesa '+$('cMesa').value.trim():'*RETIRADA* no balcão'}\nPagamento: ${pay}`;
   if(pay==='Dinheiro'&&$('cTroco').value.trim())m+=` (troco pra R$ ${$('cTroco').value.trim()})`;

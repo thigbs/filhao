@@ -171,7 +171,7 @@ label.f{display:block;font-weight:600;font-size:15px;color:var(--mut);margin:18p
 <section class="best"><div class="wrap"><h2>Mais vendidos!</h2></div><div class="railwrap"><button class="ra prev" type="button" id="bPrev" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="rail" id="best"></div><button class="ra next" type="button" id="bNext" aria-label="Próximos"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
 
 <nav class="tabs" aria-label="Categorias"><div class="tw"><button class="ta prev" type="button" id="tPrev" aria-label="Categorias anteriores" hidden><svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="wrap" id="tabs"></div><button class="ta next" type="button" id="tNext" aria-label="Mais categorias" hidden><svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></nav>
-<div class="wrap"><div class="cbn"><b>Transforme qualquer lanche em combo por + R$ 19</b><span>Batata P + refri lata 350 ml + brinde: casquinha de 1 bola</span></div></div>
+<div class="wrap"><div class="cbn"><b>Transforme qualquer lanche em combo por + R$ 19</b><span>Batata P + refri lata 350 ml</span></div></div>
 <main id="menu"></main>
 
 <div class="wrap">
@@ -253,8 +253,8 @@ const C=[
   {n:'X-Sogrona (molho especial)',d:'Hambúrguer de costela, queijo, molho especial da casa, alface, cebola e picles.',v:G(30,35),img:'sogrona',add:1},
   {n:'X-Primão Toscana (moda argentina)',d:'Hambúrguer artesanal de toscana argentina (130 g), mussarela, chimichurri, alface, tomate, cebola roxa e maionese da casa.',p:30,img:'primao',add:1},
   {n:'X-Irmazona (frango)',d:'Steak de frango, catupiry, alho crocante, alface, tomate e cebola roxa.',p:30,img:'irmazona',add:1},
-  {n:'Big Filhão (X-tudão turbo)',d:'Hambúrguer artesanal (2x), queijo mussarela e cheddar, bacon, ovo, picles, alface, tomate, cebola roxa, onion rings, carne desfiada, catupiry e maionese da casa.',v:[['2x 130 g',55],['130 g + 180 g',60]],add:1},
-  {n:'X-Filhão Premium (X-tudão)',d:'Hambúrguer artesanal, queijo mussarela e cheddar, bacon, ovo, picles, alface, tomate, cebola roxa, onion rings, carne desfiada, catupiry e maionese da casa.',v:G(45,50),add:1}]},
+  {n:'X-Filhão Premium (X-tudão)',d:'Hambúrguer artesanal, queijo mussarela e cheddar, bacon, ovo, picles, alface, tomate, cebola roxa, onion rings, carne desfiada, catupiry e maionese da casa.',v:G(45,50),img:'filhao-premium',add:1},
+  {n:'Big Filhão (X-tudão turbo)',d:'Hambúrguer artesanal (2x), queijo mussarela e cheddar, bacon, ovo, picles, alface, tomate, cebola roxa, onion rings, carne desfiada, catupiry e maionese da casa.',v:[['2x 130 g',55],['130 g + 180 g',60]],add:1}]},
  {id:'tradicional',tb:'Linha Tradicional',n:'Linha Tradicional Filhão',d:'Clássicos da casa com hambúrguer de costela no pão brioche.',it:[
   {n:'X-Filhão (X-tudo)',d:'Hambúrguer de costela, queijo mussarela e cheddar, bacon, ovo, alface, tomate, cebola roxa e maionese da casa.',v:G(35,40),img:'filhao',add:1},
   {n:'X-Mãezona (X-bacon)',d:'Hambúrguer de costela, queijo, bacon, alface, tomate, cebola roxa e maionese da casa.',v:G(30,35),img:'maezona',add:1},
@@ -262,7 +262,7 @@ const C=[
   {n:'X-Paizão (X-salada)',d:'Hambúrguer de costela, queijo, alface, tomate, cebola roxa e maionese da casa.',v:G(25,30),img:'paizao',add:1,t:'Mais Pedido!'},
   {n:'X-Filhotão (X-burguer)',d:'Hambúrguer de costela, queijo e maionese da casa.',v:G(20,25),img:'filhotao',add:1}]},
  {id:'smash',tb:'Linha Smash',n:'Linha Smash Filhão',d:'Hambúrgueres prensados na chapa, crocantes por fora e suculentos por dentro, no pão tradicional de hambúrguer.',it:[
-  {n:'Combo Exclusivo',d:'Smash Bacon, Smash Salada, batata frita e Coca-Cola 200 ml.',p:55,img:'combo-exclusivo',add:2,two:['Smash Bacon','Smash Salada'],t:'Mais Pedido!'},
+  {n:'Combo Exclusivo',d:'Smash Bacon, Smash Salada, batata frita e Coca-Cola 200 ml.',p:45,img:'combo-exclusivo',add:2,two:['Smash Bacon','Smash Salada'],t:'Mais Pedido!'},
   {n:'Smash Burguer',d:'Hambúrguer de costela 80 g prensado na chapa e cheddar derretido.',v:[['1 hambúrguer 80 g',15],['2 hambúrgueres 80 g',20]],img:'smash',add:1},
   {n:'Smash Salada',d:'Hambúrguer de costela 80 g prensado na chapa, cheddar, alface americana e tomate.',v:[['1 hambúrguer 80 g',18],['2 hambúrgueres 80 g',23]],img:'smash-salada',add:1},
   {n:'Smash Bacon',d:'Hambúrguer de costela 80 g prensado na chapa, cheddar e bacon crocante.',v:[['1 hambúrguer 80 g',19],['2 hambúrgueres 80 g',24]],img:'smash-bacon',add:1},
@@ -376,7 +376,7 @@ function openItem(ci,ii){
   if(x.pick)h+=[1,2].map(k=>`<label class="f" for="pk${k}">${k}º smash</label><select id="pk${k}" class="sel">${x.pick.map(o=>`<option>${o}</option>`).join('')}</select>`).join('');
   if(x.fl)h+=`<label class="f">Sabor</label><div class="opts">${x.fl.map((o,k)=>`<label class="opt"><input type="radio" name="fl" value="${o}"${k?'':' checked'}><span>${o}</span></label>`).join('')}</div>`;
   if(x.acai)h+=`<label class="f" id="cmpL"></label><div class="opts" id="cmpG">${CMP.map(o=>`<label class="opt"><input type="checkbox" name="cmp" value="${o}"><span>${o}</span></label>`).join('')}</div><label class="f" id="fruL"></label><div class="opts" id="fruG">${FRU.map(o=>`<label class="opt"><input type="checkbox" name="fru" value="${o}"><span>${o}</span></label>`).join('')}</div>`;
-  if(x.add)h+=(x.add===2?'':`<label class="opt combo"><input type="checkbox" id="iCombo"><span><b>Transformar em combo</b><small>Batata P + refri lata 350 ml + brinde: casquinha de 1 bola</small></span><em>+ ${brl(COMBO)}</em></label>`)+(x.two||['']).map((t,b)=>`<details class="adds"><summary>${t?'Adicionais do '+t:'Adicionais'}</summary><div class="opts">${ADD.map((o,k)=>`<label class="opt"><input type="checkbox" name="ad" data-b="${b}" value="${k}"><span>${o[0]}</span><em>+ ${brl(o[1])}</em></label>`).join('')}</div></details>`).join('');
+  if(x.add)h+=(x.add===2?'':`<label class="opt combo"><input type="checkbox" id="iCombo"><span><b>Transformar em combo</b><small>Batata P + refri lata 350 ml</small></span><em>+ ${brl(COMBO)}</em></label>`)+(x.two||['']).map((t,b)=>`<details class="adds"><summary>${t?'Adicionais do '+t:'Adicionais'}</summary><div class="opts">${ADD.map((o,k)=>`<label class="opt"><input type="checkbox" name="ad" data-b="${b}" value="${k}"><span>${o[0]}</span><em>+ ${brl(o[1])}</em></label>`).join('')}</div></details>`).join('');
   $('iPick').innerHTML=h;$('iErr').textContent='';
   $('iObs').value='';$('iObs').placeholder=OBS[C[ci].id]||'Ex.: alguma preferência';upItem();show('ovItem');
 }
@@ -398,7 +398,7 @@ $('iAdd').onclick=()=>{
   if(cur.fl)o.push('Sabor: '+document.querySelector('input[name=fl]:checked').value);
   if(cur.pick)o.push($('pk1').value+' + '+$('pk2').value);
   if(cur.acai){const c=[...document.querySelectorAll('input[name=cmp]:checked')].map(i=>i.value),f=[...document.querySelectorAll('input[name=fru]:checked')].map(i=>i.value);if(c.length)o.push('Complementos: '+c.join(', '));if(f.length)o.push('Frutas: '+f.join(', '))}
-  if(cur.add){(cur.two||['']).forEach((t,b)=>{const a=[...document.querySelectorAll(`input[name=ad][data-b="${b}"]:checked`)].map(i=>ADD[+i.value][0]);if(a.length)o.push((t?'Adicionais '+t+(cur.pick?' ('+$('pk'+(b+1)).value+')':''):'Adicionais')+': '+a.join(', '))});if($('iCombo')&&$('iCombo').checked)o.push('COMBO: batata P + refri lata (brinde casquinha)')}
+  if(cur.add){(cur.two||['']).forEach((t,b)=>{const a=[...document.querySelectorAll(`input[name=ad][data-b="${b}"]:checked`)].map(i=>ADD[+i.value][0]);if(a.length)o.push((t?'Adicionais '+t+(cur.pick?' ('+$('pk'+(b+1)).value+')':''):'Adicionais')+': '+a.join(', '))});if($('iCombo')&&$('iCombo').checked)o.push('COMBO: batata P + refri lata')}
   cart.push({n:cur.n,u:unit(),q,o,obs:$('iObs').value.trim()});hide();drawMenu();watch();drawCart()};
 $('menu').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)openItem(+b.dataset.c,+b.dataset.i)});
 

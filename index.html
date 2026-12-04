@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .bc b{display:block;font-weight:600;margin-top:8px;font-size:15px}
 .bc span.t{display:block;font-size:15px;line-height:1.3;color:var(--mut)}
 .tabs{position:sticky;top:0;z-index:10;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);margin-top:20px}
-.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:9px;scrollbar-width:none}
+.tabs .wrap{position:relative;display:flex;gap:6px;overflow-x:auto;padding-block:9px;scrollbar-width:none}
 .tabs .wrap::-webkit-scrollbar{display:none}
 .tab{flex:none;min-height:36px;padding:0 15px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;color:var(--mut)}
 .tab.on{background:var(--yel);color:#1d1d1f}
@@ -151,6 +151,7 @@ label.f{display:block;font-weight:600;font-size:15px;color:var(--mut);margin:18p
 @media(hover:none){.ta{display:none!important}}
 .rail{align-items:flex-start}.bc{display:flex;flex-direction:column}.bc span.t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(min-width:621px){:root{--cw:calc(min(900px,100vw) - 2*max(5vw,20px))}.railwrap{max-width:var(--cw)}.rail{padding-inline:0;scroll-padding-inline:0}.bc,.bc img{width:calc((var(--cw) - 42px)/4)}.bc img{height:auto;aspect-ratio:1}.ra.prev{left:-20px}.ra.next{right:-20px}.tabs .wrap{max-width:var(--cw);padding-inline:0}.tw{max-width:var(--cw)}.ta.prev{left:-16px}.ta.next{right:-16px}}
+@media(hover:none){.tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:light-dark(rgba(255,255,255,.97),rgba(0,0,0,.95))}}
 @media(prefers-reduced-motion:reduce){.bar{transition:none}}
 @media(max-width:560px){.info .wrap{grid-template-columns:minmax(0,1fr)}.seg.t3{grid-template-columns:repeat(3,minmax(0,1fr))}.it{grid-template-columns:minmax(0,1fr) 84px}.it img{width:84px;height:84px;border-radius:16px}}
 .pix{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(50,188,173,.12);border:1px solid rgba(50,188,173,.35)}
@@ -245,15 +246,15 @@ const WA='5511939402434';
 const G=(a,b)=>[['Hambúrguer 130 g',a],['Hambúrguer 180 g',b]];
 const C=[
  {id:'premium',tb:'Linha Premium',n:'Linha Premium Filhão',d:'Sabores especiais, combinações exclusivas e mais intensidade de sabor no pão brioche.',it:[
-  {n:'Big Filhão (X-tudão turbo)',d:'Hambúrguer artesanal (2x), queijo mussarela e cheddar, bacon, ovo, picles, alface, tomate, cebola roxa, onion rings, carne desfiada, catupiry e maionese da casa.',v:[['2x 130 g',55],['130 g + 180 g',60]],add:1},
-  {n:'X-Filhão Premium (X-tudão)',d:'Hambúrguer artesanal, queijo mussarela e cheddar, bacon, ovo, picles, alface, tomate, cebola roxa, onion rings, carne desfiada, catupiry e maionese da casa.',v:G(45,50),add:1},
   {n:'X-Mozão (c/ geleia de bacon)',d:'Hambúrguer artesanal, geleia de bacon artesanal, anéis de cebola, queijo, alface, tomate, cebola roxa e maionese da casa.',v:G(35,40),img:'mozao',add:1,t:'Mais Pedido!'},
-  {n:'X-Vovozona (carne desfiada)',d:'Hambúrguer artesanal, queijo, bacon, alho crocante, carne desfiada, cebola roxa, catupiry e maionese da casa.',v:G(35,40),add:1},
+  {n:'X-Vovozona (carne desfiada)',d:'Hambúrguer artesanal, queijo, bacon, alho crocante, carne desfiada, cebola roxa, catupiry e maionese da casa.',v:G(35,40),img:'vovozona',add:1},
   {n:'X-Sogrão (onion rings)',d:'Hambúrguer de costela, cheddar derretido, bacon crocante, anéis de cebola, molho barbecue e maionese da casa.',v:G(35,40),img:'sograo',add:1,t:'Mais Pedido!'},
   {n:'X-Tiozão (cheddar)',d:'Hambúrguer de costela, cheddar cremoso, bacon crocante, cebola caramelizada e maionese da casa.',v:G(30,35),img:'tiozao',add:1,t:'Mais Pedido!'},
   {n:'X-Sogrona (molho especial)',d:'Hambúrguer de costela, queijo, molho especial da casa, alface, cebola e picles.',v:G(30,35),img:'sogrona',add:1},
   {n:'X-Primão Toscana (moda argentina)',d:'Hambúrguer artesanal de toscana argentina (130 g), mussarela, chimichurri, alface, tomate, cebola roxa e maionese da casa.',p:30,img:'primao',add:1},
-  {n:'X-Irmazona (frango)',d:'Steak de frango, catupiry, alho crocante, alface, tomate e cebola roxa.',p:30,img:'irmazona',add:1}]},
+  {n:'X-Irmazona (frango)',d:'Steak de frango, catupiry, alho crocante, alface, tomate e cebola roxa.',p:30,img:'irmazona',add:1},
+  {n:'Big Filhão (X-tudão turbo)',d:'Hambúrguer artesanal (2x), queijo mussarela e cheddar, bacon, ovo, picles, alface, tomate, cebola roxa, onion rings, carne desfiada, catupiry e maionese da casa.',v:[['2x 130 g',55],['130 g + 180 g',60]],add:1},
+  {n:'X-Filhão Premium (X-tudão)',d:'Hambúrguer artesanal, queijo mussarela e cheddar, bacon, ovo, picles, alface, tomate, cebola roxa, onion rings, carne desfiada, catupiry e maionese da casa.',v:G(45,50),add:1}]},
  {id:'tradicional',tb:'Linha Tradicional',n:'Linha Tradicional Filhão',d:'Clássicos da casa com hambúrguer de costela no pão brioche.',it:[
   {n:'X-Filhão (X-tudo)',d:'Hambúrguer de costela, queijo mussarela e cheddar, bacon, ovo, alface, tomate, cebola roxa e maionese da casa.',v:G(35,40),img:'filhao',add:1},
   {n:'X-Mãezona (X-bacon)',d:'Hambúrguer de costela, queijo, bacon, alface, tomate, cebola roxa e maionese da casa.',v:G(30,35),img:'maezona',add:1},
@@ -261,10 +262,11 @@ const C=[
   {n:'X-Paizão (X-salada)',d:'Hambúrguer de costela, queijo, alface, tomate, cebola roxa e maionese da casa.',v:G(25,30),img:'paizao',add:1,t:'Mais Pedido!'},
   {n:'X-Filhotão (X-burguer)',d:'Hambúrguer de costela, queijo e maionese da casa.',v:G(20,25),img:'filhotao',add:1}]},
  {id:'smash',tb:'Linha Smash',n:'Linha Smash Filhão',d:'Hambúrgueres prensados na chapa, crocantes por fora e suculentos por dentro, no pão tradicional de hambúrguer.',it:[
+  {n:'Combo Exclusivo',d:'Smash Bacon, Smash Salada, batata frita e Coca-Cola 200 ml.',p:55,img:'combo-exclusivo',add:2,two:['Smash Bacon','Smash Salada'],t:'Mais Pedido!'},
   {n:'Smash Burguer',d:'Hambúrguer de costela 80 g prensado na chapa e cheddar derretido.',v:[['1 hambúrguer 80 g',15],['2 hambúrgueres 80 g',20]],img:'smash',add:1},
   {n:'Smash Salada',d:'Hambúrguer de costela 80 g prensado na chapa, cheddar, alface americana e tomate.',v:[['1 hambúrguer 80 g',18],['2 hambúrgueres 80 g',23]],img:'smash-salada',add:1},
   {n:'Smash Bacon',d:'Hambúrguer de costela 80 g prensado na chapa, cheddar e bacon crocante.',v:[['1 hambúrguer 80 g',19],['2 hambúrgueres 80 g',24]],img:'smash-bacon',add:1},
-  {n:'2 Smash à sua escolha',d:'Escolha 2 burgers da Linha Smash: Burguer, Salada ou Bacon.',p:30,img:'promo',pick:['Smash Burguer','Smash Salada','Smash Bacon']}],t:'Mais Pedido!'},
+  {n:'2 Smash à sua escolha',d:'Escolha 2 burgers da Linha Smash: Burguer, Salada ou Bacon.',p:30,img:'promo',pick:['Smash Burguer','Smash Salada','Smash Bacon'],add:1,two:['1º smash','2º smash']}],t:'Mais Pedido!'},
  {id:'vegetariana',tb:'Vegetariana',n:'Linha Vegetariana Filhão',d:'Opções à base de plantas, mantendo o sabor e a identidade da casa, no pão brioche.',it:[
   {n:'X-Plant Burguer',d:'Hambúrguer vegetal 120 g, queijo, alho crocante e maionese da casa.',p:32,img:'plant-burguer',add:1},
   {n:'X-Plant Salada',d:'Hambúrguer vegetal 120 g, queijo, alface, tomate, cebola roxa e maionese da casa.',p:36,img:'plant-salada',add:1},
@@ -350,7 +352,12 @@ function drawMenu(){
   $('tabs').innerHTML=C.map((c,i)=>`<a class="tab${i?'':' on'}" href="#${c.id}">${c.tb||c.n}</a>`).join('');
   $('menu').innerHTML=C.map((c,ci)=>`<section class="cat" id="${c.id}"><div class="wrap"><h2>${c.n}</h2>${c.d?`<p class="cd">${c.d}</p>`:''}${c.it.map((x,ii)=>{if(x.h)return `<h3 class="sub2">${x.h}</h3>`;const q=qtyOf(x.n);return `<button class="it${x.img?'':' np'}" type="button" data-c="${ci}" data-i="${ii}"><span><h3>${x.n}${x.t?`<span class="tag">${x.t}</span>`:''}</h3>${x.d?`<p>${x.d}</p>`:''}<span class="pr">${x.v?'a partir de '+brl(minP(x)):brl(x.p)}</span>${q?`<span class="q">${q} no pedido</span>`:''}</span>${x.img?`<img src="img/${x.img}${x.sq?'-sq':''}.jpg" alt="${x.n}" loading="lazy" width="104" height="104">`:'<span class="plus" aria-hidden="true">+</span>'}</button>`}).join('')}</div></section>`).join('');
 }
-const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.tab').forEach(t=>{const on=t.getAttribute('href')==='#'+e.target.id;t.classList.toggle('on',on);if(on)t.scrollIntoView({block:'nearest',inline:'center'})})}})},{rootMargin:'-80px 0px -60% 0px'});
+let actId=null,ctrT=null;
+function centerTab(){const tb=$('tabs'),t=tb.querySelector('.tab.on');if(!t)return;const x=t.offsetLeft-(tb.clientWidth-t.offsetWidth)/2;if(Math.abs(tb.scrollLeft-x)>4)tb.scrollTo({left:x,behavior:'smooth'})}
+const spy=new IntersectionObserver(es=>{let id=null;es.forEach(e=>{if(e.isIntersecting)id=e.target.id});if(!id||id===actId)return;actId=id;
+  $('tabs').querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+id));
+  clearTimeout(ctrT);ctrT=setTimeout(centerTab,180)},{rootMargin:'-80px 0px -60% 0px'});
+addEventListener('scroll',()=>{if(ctrT){clearTimeout(ctrT);ctrT=setTimeout(centerTab,180)}},{passive:true});
 function watch(){spy.disconnect();document.querySelectorAll('.cat').forEach(s=>spy.observe(s))}
 
 const OBS={premium:'Ex.: sem cebola, ponto da carne',tradicional:'Ex.: sem cebola, ponto da carne',smash:'Ex.: sem cebola, sem picles',vegetariana:'Ex.: sem cebola, sem tomate',porcoes:'Ex.: pouco sal, molho à parte',acai:'Ex.: complementos separados',sorvetes:'Ex.: sabor de preferência',sobremesas:'Ex.: sem calda',bebidas:'Ex.: com gelo, sem canudo',drinks:'Ex.: pouco açúcar, sem gelo',cervejas:'Ex.: bem gelada'};
@@ -369,13 +376,13 @@ function openItem(ci,ii){
   if(x.pick)h+=[1,2].map(k=>`<label class="f" for="pk${k}">${k}º smash</label><select id="pk${k}" class="sel">${x.pick.map(o=>`<option>${o}</option>`).join('')}</select>`).join('');
   if(x.fl)h+=`<label class="f">Sabor</label><div class="opts">${x.fl.map((o,k)=>`<label class="opt"><input type="radio" name="fl" value="${o}"${k?'':' checked'}><span>${o}</span></label>`).join('')}</div>`;
   if(x.acai)h+=`<label class="f" id="cmpL"></label><div class="opts" id="cmpG">${CMP.map(o=>`<label class="opt"><input type="checkbox" name="cmp" value="${o}"><span>${o}</span></label>`).join('')}</div><label class="f" id="fruL"></label><div class="opts" id="fruG">${FRU.map(o=>`<label class="opt"><input type="checkbox" name="fru" value="${o}"><span>${o}</span></label>`).join('')}</div>`;
-  if(x.add)h+=`<label class="opt combo"><input type="checkbox" id="iCombo"><span><b>Transformar em combo</b><small>Batata P + refri lata 350 ml + brinde: casquinha de 1 bola</small></span><em>+ ${brl(COMBO)}</em></label><details class="adds"><summary>Adicionais</summary><div class="opts">${ADD.map((o,k)=>`<label class="opt"><input type="checkbox" name="ad" value="${k}"><span>${o[0]}</span><em>+ ${brl(o[1])}</em></label>`).join('')}</div></details>`;
+  if(x.add)h+=(x.add===2?'':`<label class="opt combo"><input type="checkbox" id="iCombo"><span><b>Transformar em combo</b><small>Batata P + refri lata 350 ml + brinde: casquinha de 1 bola</small></span><em>+ ${brl(COMBO)}</em></label>`)+(x.two||['']).map((t,b)=>`<details class="adds"><summary>${t?'Adicionais do '+t:'Adicionais'}</summary><div class="opts">${ADD.map((o,k)=>`<label class="opt"><input type="checkbox" name="ad" data-b="${b}" value="${k}"><span>${o[0]}</span><em>+ ${brl(o[1])}</em></label>`).join('')}</div></details>`).join('');
   $('iPick').innerHTML=h;$('iErr').textContent='';
   $('iObs').value='';$('iObs').placeholder=OBS[C[ci].id]||'Ex.: alguma preferência';upItem();show('ovItem');
 }
 const vi=()=>{const r=document.querySelector('input[name=iv]:checked');return r?+r.value:-1};
 function limits(){const v=cur.v[vi()];return {c:v[2],f:v[3]}}
-function unit(){let u=cur.v?cur.v[vi()][1]:cur.p;if(cur.add){if($('iCombo').checked)u+=COMBO;document.querySelectorAll('input[name=ad]:checked').forEach(i=>u+=ADD[+i.value][1])}return u}
+function unit(){let u=cur.v?cur.v[vi()][1]:cur.p;if(cur.add){if($('iCombo')&&$('iCombo').checked)u+=COMBO;document.querySelectorAll('input[name=ad]:checked').forEach(i=>u+=ADD[+i.value][1])}return u}
 function upItem(){
   if(cur.acai){const L=limits();$('cmpL').textContent=`Complementos (até ${L.c})`;$('fruL').textContent=`Frutas (até ${L.f})`;
     [['cmp',L.c],['fru',L.f]].forEach(([n,m])=>{const ch=[...document.querySelectorAll(`input[name=${n}]:checked`)];ch.slice(m).forEach(i=>i.checked=false)})}
@@ -391,7 +398,7 @@ $('iAdd').onclick=()=>{
   if(cur.fl)o.push('Sabor: '+document.querySelector('input[name=fl]:checked').value);
   if(cur.pick)o.push($('pk1').value+' + '+$('pk2').value);
   if(cur.acai){const c=[...document.querySelectorAll('input[name=cmp]:checked')].map(i=>i.value),f=[...document.querySelectorAll('input[name=fru]:checked')].map(i=>i.value);if(c.length)o.push('Complementos: '+c.join(', '));if(f.length)o.push('Frutas: '+f.join(', '))}
-  if(cur.add){const a=[...document.querySelectorAll('input[name=ad]:checked')].map(i=>ADD[+i.value][0]);if(a.length)o.push('Adicionais: '+a.join(', '));if($('iCombo').checked)o.push('COMBO: batata P + refri lata (brinde casquinha)')}
+  if(cur.add){(cur.two||['']).forEach((t,b)=>{const a=[...document.querySelectorAll(`input[name=ad][data-b="${b}"]:checked`)].map(i=>ADD[+i.value][0]);if(a.length)o.push((t?'Adicionais '+t+(cur.pick?' ('+$('pk'+(b+1)).value+')':''):'Adicionais')+': '+a.join(', '))});if($('iCombo')&&$('iCombo').checked)o.push('COMBO: batata P + refri lata (brinde casquinha)')}
   cart.push({n:cur.n,u:unit(),q,o,obs:$('iObs').value.trim()});hide();drawMenu();watch();drawCart()};
 $('menu').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)openItem(+b.dataset.c,+b.dataset.i)});
 
@@ -430,9 +437,9 @@ $('cSend').addEventListener('click',e=>{
 {let m=null;try{const u=new URL(location.href);m=u.searchParams.get('mesa');const hm=location.hash.match(/^#mesa-(\d+)$/);if(hm)m=hm[1];if(m)sessionStorage.setItem('mesa',m);else m=sessionStorage.getItem('mesa')}catch(e){}
  if(m&&/^\d{1,3}$/.test(m)){document.querySelector('input[name=mode][value=Local]').checked=true;$('cMesa').value=m;const t=$('mesaTag');t.textContent='Mesa '+m;t.classList.remove('hid')}}
 drawMenu();watch();drawCart();
-const B=['X-Tiozão (cheddar)','X-Paizão (X-salada)','X-Mozão (c/ geleia de bacon)','X-Sogrão (onion rings)','2 Smash à sua escolha'];
+const B=['X-Tiozão (cheddar)','Combo Exclusivo','X-Paizão (X-salada)','X-Mozão (c/ geleia de bacon)','X-Sogrão (onion rings)'];
 const find=n=>{for(let ci=0;ci<C.length;ci++){const ii=C[ci].it.findIndex(x=>x.n===n);if(ii>=0)return [ci,ii]}return null};
-$('best').innerHTML=B.map((n,k)=>{const f=find(n);if(!f)return '';const x=C[f[0]].it[f[1]];return `<button class="bc" type="button" data-c="${f[0]}" data-i="${f[1]}">${k<5?`<span class="n">${k+1}!</span>`:''}<img src="img/${x.img}${x.sq?'-sq':''}.jpg" alt="${x.n}" loading="lazy"><b>${x.v?'a partir de '+brl(minP(x)):brl(x.p)}</b><span class="t">${x.n}</span></button>`}).join('');
+$('best').innerHTML=B.map((n,k)=>{const f=find(n);if(!f)return '';const x=C[f[0]].it[f[1]];return `<button class="bc" type="button" data-c="${f[0]}" data-i="${f[1]}">${k<6?`<span class="n">${k+1}!</span>`:''}<img src="img/${x.img}${x.sq?'-sq':''}.jpg" alt="${x.n}" loading="lazy"><b>${x.v?'a partir de '+brl(minP(x)):brl(x.p)}</b><span class="t">${x.n}</span></button>`}).join('');
 {const rl=$('best'),pv=$('bPrev'),nx=$('bNext');const st=()=>Math.max(178,rl.clientWidth*0.8);const up=()=>{pv.hidden=rl.scrollLeft<8;nx.hidden=rl.scrollLeft+rl.clientWidth>=rl.scrollWidth-8};pv.onclick=()=>rl.scrollBy({left:-st(),behavior:'smooth'});nx.onclick=()=>rl.scrollBy({left:st(),behavior:'smooth'});rl.addEventListener('scroll',up,{passive:true});const ro=new ResizeObserver(up);ro.observe(rl);up();}
 {const tb=$('tabs'),pv=$('tPrev'),nx=$('tNext');const up=()=>{pv.hidden=tb.scrollLeft<8;nx.hidden=tb.scrollLeft+tb.clientWidth>=tb.scrollWidth-8};pv.onclick=()=>tb.scrollBy({left:-tb.clientWidth*0.7,behavior:'smooth'});nx.onclick=()=>tb.scrollBy({left:tb.clientWidth*0.7,behavior:'smooth'});tb.addEventListener('scroll',up,{passive:true});new ResizeObserver(up).observe(tb);up();}
 $('best').addEventListener('click',e=>{const b=e.target.closest('.bc');if(b)openItem(+b.dataset.c,+b.dataset.i)});

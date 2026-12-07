@@ -159,6 +159,7 @@ label.f{display:block;font-weight:600;font-size:15px;color:var(--mut);margin:18p
 .pix button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;background:#32bcad;color:#fff;cursor:pointer;flex:none}
 .pix.hid,.pixn.hid{display:none}
 .pixn{font-size:13px;color:var(--mut);margin:6px 2px 0}
+.lc{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:3px}.ci p.lc{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -236,7 +237,7 @@ label.f{display:block;font-weight:600;font-size:15px;color:var(--mut);margin:18p
   <div class="seg t3"><label><input type="radio" name="pay" value="Pix" checked><span>Pix</span></label><label><input type="radio" name="pay" value="Cartão"><span>Cartão</span></label><label><input type="radio" name="pay" value="Dinheiro"><span>Dinheiro</span></label></div>
   <div id="pixBox" class="pix"><span class="pk"><small>Chave Pix (CNPJ)</small><b>56.965.014/0001-02</b></span><button type="button" id="pixCp">Copiar</button></div><p class="pixn" id="pixN">Depois de pagar, manda o comprovante na conversa do pedido.</p>
   <div id="trocoBox" class="hid"><label class="f" for="cTroco">Troco pra quanto?</label><input type="text" id="cTroco" inputmode="decimal" placeholder="Ex.: 50"></div>
-  <p class="err" id="cErr"></p>
+  <p class="err" id="locW"></p><p class="err" id="cErr"></p>
   <a class="btn bz" id="cSend" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:6px">Enviar pedido no WhatsApp</a>
 </div></div></div>
 
@@ -271,30 +272,30 @@ const C=[
   {n:'X-Plant Burguer',d:'Hambúrguer vegetal 120 g, queijo, alho crocante e maionese da casa.',p:32,img:'plant-burguer',add:1},
   {n:'X-Plant Salada',d:'Hambúrguer vegetal 120 g, queijo, alface, tomate, cebola roxa e maionese da casa.',p:36,img:'plant-salada',add:1},
   {n:'X-Plant Egg',d:'Hambúrguer vegetal 120 g, queijo, alface, tomate, ovo e maionese da casa.',p:40,img:'plant-egg',add:1}]},
- {id:'porcoes',tb:'Porções',n:'Linha de Porções Filhão',d:'',it:[
+ {id:'porcoes',tb:'Porções',n:'Linha de Porções Filhão',d:'As batatas saem para retirada e entrega. As outras porções são servidas só para comer no local.',it:[
   {n:'Batata cheddar & bacon',d:'Batata frita com cheddar e bacon.',v:[['P (individual)',20],['M (2 pessoas)',25],['G (3 a 4 pessoas)',32],['Família (5+ pessoas)',40]],img:'batata-cheddar',t:'A mais pedida da casa'},
   {n:'Batata simples',d:'Batata frita.',v:[['P (individual)',15],['M (2 pessoas)',20],['G (3 a 4 pessoas)',25],['Família (5+ pessoas)',35]],img:'batata'},
-  {n:'Onion rings',d:'Anéis de cebola empanados.',v:[['P (individual)',20],['M (2 pessoas)',25],['G (3 a 4 pessoas)',30]],img:'onion-rings'},
-  {n:'Mandioca',d:'Serve 2 a 3 pessoas. Acompanha maionese da casa.',p:30,img:'mandioca'},
-  {n:'Polenta',d:'Serve 2 a 3 pessoas. Acompanha maionese da casa.',p:25,img:'polenta'},
-  {n:'Calabresa',d:'Serve 3 a 4 pessoas. Acompanha pães com orégano tostados na chapa.',p:40,img:'calabresa'},
-  {n:'Carne do sol',d:'Serve 3 a 4 pessoas. Acompanha maionese da casa e pães tostados.',p:50,img:'carne'},
-  {n:'Contra-filé',d:'Serve 3 a 4 pessoas. Acompanha maionese da casa e pães tostados.',p:60,img:'carne'},
-  {n:'Salada completa "Dieta da Selva"',d:'0 glúten e 0 lactose. Hambúrguer de costela 130 g, alface, tomate e cebola roxa.',p:25,img:'salada',t:'Novidade!'}]},
+  {loc:1,n:'Onion rings',d:'Anéis de cebola empanados.',v:[['P (individual)',20],['M (2 pessoas)',25],['G (3 a 4 pessoas)',30]],img:'onion-rings'},
+  {loc:1,n:'Mandioca',d:'Serve 2 a 3 pessoas. Acompanha maionese da casa.',p:30,img:'mandioca'},
+  {loc:1,n:'Polenta',d:'Serve 2 a 3 pessoas. Acompanha maionese da casa.',p:25,img:'polenta'},
+  {loc:1,n:'Calabresa',d:'Serve 3 a 4 pessoas. Acompanha pães com orégano tostados na chapa.',p:40,img:'calabresa'},
+  {loc:1,n:'Carne do sol',d:'Serve 3 a 4 pessoas. Acompanha maionese da casa e pães tostados.',p:50,img:'carne'},
+  {loc:1,n:'Contra-filé',d:'Serve 3 a 4 pessoas. Acompanha maionese da casa e pães tostados.',p:60,img:'carne'},
+  {loc:1,n:'Salada completa "Dieta da Selva"',d:'0 glúten e 0 lactose. Hambúrguer de costela 130 g, alface, tomate e cebola roxa.',p:25,img:'salada',t:'Novidade!'}]},
  {id:'acai',tb:'Açaí',n:'Açaí Filhão',d:'',it:[
   {n:'Açaí tradicional ou cupuaçu',d:'Monte do seu jeito com complementos e frutas.',v:[['300 ml',20,2,1],['500 ml',30,3,2],['700 ml',40,3,3]],img:'acai',acai:1,fl:['Açaí','Cupuaçu']},
   {n:'Açaí cremoso',d:'Todo o sabor do açaí, pra beber.',v:[['300 ml',17],['500 ml',23]],img:'acai-copo'},
   {n:'Shake Energia (pré-treino)',d:'Açaí, energético e paçoca.',v:[['300 ml',20],['500 ml',25]],img:'acai-copo',t:'Diferenciado da casa'},
   {n:'Vitamina Filhão',d:'Açaí, banana e granola.',v:[['300 ml',20],['500 ml',25]],img:'acai-copo'}]},
- {id:'sorvetes',tb:'Sorvetes',n:'Sorvetes e milk shakes',d:'',it:[
-  {n:'Casquinha',d:'Diga o sabor na observação.',v:[['1 bola',6],['2 bolas',8]],img:'casquinha'},
-  {n:'Cascão',d:'Diga o sabor na observação.',v:[['1 bola',8],['2 bolas',10]],img:'cascao'},
-  {n:'Milk shake (sabores diversos)',d:'Diga o sabor na observação.',v:[['300 ml',20],['500 ml',25]],img:'milkshake-diversos'},
-  {n:'Milk shake Ovomaltine',d:'',v:[['300 ml',23],['500 ml',28]],img:'milkshake-ovomaltine'}]},
- {id:'sobremesas',tb:'Sobremesas',n:'Sobremesas para se deliciar',d:'',it:[
-  {n:'Banana split',d:'3 bolas de sorvete, banana e cerejas.',p:21,img:'banana-split'},
-  {n:'Petit gateau',d:'Petit gateau quente com 1 bola de sorvete de creme e cereja.',p:21,img:'petit-gateau'},
-  {n:'Brownie',d:'Brownie com 1 bola de sorvete de creme e morango.',p:21,img:'brownie'}]},
+ {id:'sorvetes',tb:'Sorvetes',n:'Sorvetes e milk shakes',d:'Não saem para entrega: peça para comer aqui ou retirar no balcão.',it:[
+  {nd:1,n:'Casquinha',d:'Diga o sabor na observação.',v:[['1 bola',6],['2 bolas',8]],img:'casquinha'},
+  {nd:1,n:'Cascão',d:'Diga o sabor na observação.',v:[['1 bola',8],['2 bolas',10]],img:'cascao'},
+  {nd:1,n:'Milk shake (sabores diversos)',d:'Diga o sabor na observação.',v:[['300 ml',20],['500 ml',25]],img:'milkshake-diversos'},
+  {nd:1,n:'Milk shake Ovomaltine',d:'',v:[['300 ml',23],['500 ml',28]],img:'milkshake-ovomaltine'}]},
+ {id:'sobremesas',tb:'Sobremesas',n:'Sobremesas para se deliciar',d:'Não saem para entrega: peça para comer aqui ou retirar no balcão.',it:[
+  {nd:1,n:'Banana split',d:'3 bolas de sorvete, banana e cerejas.',p:21,img:'banana-split'},
+  {nd:1,n:'Petit gateau',d:'Petit gateau quente com 1 bola de sorvete de creme e cereja.',p:21,img:'petit-gateau'},
+  {nd:1,n:'Brownie',d:'Brownie com 1 bola de sorvete de creme e morango.',p:21,img:'brownie'}]},
  {id:'bebidas',tb:'Bebidas',n:'Bebidas',d:'',it:[
   {n:'Água mineral 500 ml',d:'Sem gás.',p:4,img:'agua'},
   {n:'Água com gás',d:'',p:5,img:'agua-gas'},
@@ -350,7 +351,7 @@ const qtyOf=n=>cart.filter(x=>x.n===n).reduce((s,x)=>s+x.q,0);
 
 function drawMenu(){
   $('tabs').innerHTML=C.map((c,i)=>`<a class="tab${i?'':' on'}" href="#${c.id}">${c.tb||c.n}</a>`).join('');
-  $('menu').innerHTML=C.map((c,ci)=>`<section class="cat" id="${c.id}"><div class="wrap"><h2>${c.n}</h2>${c.d?`<p class="cd">${c.d}</p>`:''}${c.it.map((x,ii)=>{if(x.h)return `<h3 class="sub2">${x.h}</h3>`;const q=qtyOf(x.n);return `<button class="it${x.img?'':' np'}" type="button" data-c="${ci}" data-i="${ii}"><span><h3>${x.n}${x.t?`<span class="tag">${x.t}</span>`:''}</h3>${x.d?`<p>${x.d}</p>`:''}<span class="pr">${x.v?'a partir de '+brl(minP(x)):brl(x.p)}</span>${q?`<span class="q">${q} no pedido</span>`:''}</span>${x.img?`<img src="img/${x.img}${x.sq?'-sq':''}.jpg" alt="${x.n}" loading="lazy" width="104" height="104">`:'<span class="plus" aria-hidden="true">+</span>'}</button>`}).join('')}</div></section>`).join('');
+  $('menu').innerHTML=C.map((c,ci)=>`<section class="cat" id="${c.id}"><div class="wrap"><h2>${c.n}</h2>${c.d?`<p class="cd">${c.d}</p>`:''}${c.it.map((x,ii)=>{if(x.h)return `<h3 class="sub2">${x.h}</h3>`;const q=qtyOf(x.n);return `<button class="it${x.img?'':' np'}" type="button" data-c="${ci}" data-i="${ii}"><span><h3>${x.n}${x.t?`<span class="tag">${x.t}</span>`:''}</h3>${x.d?`<p>${x.d}</p>`:''}<span class="pr">${x.v?'a partir de '+brl(minP(x)):brl(x.p)}</span>${x.loc?'<span class="lc">Só para comer no local</span>':x.nd?'<span class="lc">Não sai para entrega</span>':''}${q?`<span class="q">${q} no pedido</span>`:''}</span>${x.img?`<img src="img/${x.img}${x.sq?'-sq':''}.jpg" alt="${x.n}" loading="lazy" width="104" height="104">`:'<span class="plus" aria-hidden="true">+</span>'}</button>`}).join('')}</div></section>`).join('');
 }
 let actId=null,ctrT=null;
 function centerTab(){const tb=$('tabs'),t=tb.querySelector('.tab.on');if(!t)return;const x=t.offsetLeft-(tb.clientWidth-t.offsetWidth)/2;if(Math.abs(tb.scrollLeft-x)>4)tb.scrollTo({left:x,behavior:'smooth'})}
@@ -399,7 +400,7 @@ $('iAdd').onclick=()=>{
   if(cur.pick)o.push($('pk1').value+' + '+$('pk2').value);
   if(cur.acai){const c=[...document.querySelectorAll('input[name=cmp]:checked')].map(i=>i.value),f=[...document.querySelectorAll('input[name=fru]:checked')].map(i=>i.value);if(c.length)o.push('Complementos: '+c.join(', '));if(f.length)o.push('Frutas: '+f.join(', '))}
   if(cur.add){(cur.two||['']).forEach((t,b)=>{const a=[...document.querySelectorAll(`input[name=ad][data-b="${b}"]:checked`)].map(i=>ADD[+i.value][0]);if(a.length)o.push((t?'Adicionais '+t+(cur.pick?' ('+$('pk'+(b+1)).value+')':''):'Adicionais')+': '+a.join(', '))});if($('iCombo')&&$('iCombo').checked)o.push('COMBO: batata P + refri lata')}
-  cart.push({n:cur.n,u:unit(),q,o,obs:$('iObs').value.trim()});hide();drawMenu();watch();drawCart()};
+  cart.push({n:cur.n,u:unit(),q,o,obs:$('iObs').value.trim(),loc:!!cur.loc,nd:!!cur.nd});hide();drawMenu();watch();drawCart()};
 $('menu').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)openItem(+b.dataset.c,+b.dataset.i)});
 
 const total=()=>cart.reduce((s,x)=>s+x.u*x.q,0);
@@ -408,7 +409,7 @@ function drawCart(){
   $('bar').classList.toggle('on',n>0);
   $('barN').textContent='Ver pedido · '+n+(n===1?' item':' itens');
   $('barT').textContent=brl(total());
-  $('cList').innerHTML=cart.map((x,i)=>`<div class="ci"><strong>${esc(x.n)} · ${brl(x.u*x.q)}</strong>${x.o&&x.o.length?x.o.map(t=>`<p>${esc(t)}</p>`).join(''):''}${x.obs?`<p>Obs.: ${esc(x.obs)}</p>`:''}<div class="stp"><button type="button" data-m="${i}" aria-label="Menos">−</button><b>${x.q}</b><button type="button" data-p="${i}" aria-label="Mais">+</button></div></div>`).join('');
+  $('cList').innerHTML=cart.map((x,i)=>`<div class="ci"><strong>${esc(x.n)} · ${brl(x.u*x.q)}</strong>${x.o&&x.o.length?x.o.map(t=>`<p>${esc(t)}</p>`).join(''):''}${x.obs?`<p>Obs.: ${esc(x.obs)}</p>`:''}${x.loc?'<p class="lc">Só para comer no local</p>':x.nd?'<p class="lc">Não sai para entrega</p>':''}<div class="stp"><button type="button" data-m="${i}" aria-label="Menos">−</button><b>${x.q}</b><button type="button" data-p="${i}" aria-label="Mais">+</button></div></div>`).join('');
   $('cTot').textContent=brl(total());
   if(!n&&$('ovCart').classList.contains('on'))hide();
   link();
@@ -422,6 +423,7 @@ function link(){
   const mode=val('mode'),pay=val('pay');
   $('addrBox').classList.toggle('hid',mode!=='Entrega');
   $('mesaBox').classList.toggle('hid',mode!=='Local');
+  {const U=a=>[...new Set(a)],lo=mode!=='Local'?U(cart.filter(x=>x.loc).map(x=>x.n)):[],nd=mode==='Entrega'?U(cart.filter(x=>x.nd).map(x=>x.n)):[];const w=[];if(lo.length)w.push(`${lo.join(', ')}: só para comer no local. Escolha "Comer aqui" ou tire do pedido.`);if(nd.length)w.push(`${nd.join(', ')}: não sai para entrega. Escolha "Comer aqui" ou "Retirar", ou tire do pedido.`);$('locW').textContent=w.join(' ')}
   $('trocoBox').classList.toggle('hid',pay!=='Dinheiro');
   $('pixBox').classList.toggle('hid',pay!=='Pix');$('pixN').classList.toggle('hid',pay!=='Pix');
   const L=cart.map(x=>`• ${x.q}x ${x.n} — ${brl(x.u*x.q)}`+(x.o&&x.o.length?x.o.map(t=>`\n   ${t}`).join(''):'')+(x.obs?`\n   Obs.: ${x.obs}`:'')).join('\n');
@@ -433,6 +435,7 @@ function link(){
 $('cSend').addEventListener('click',e=>{
   let er='';if(!$('cName').value.trim())er='Coloca seu nome, por favor.';else if(val('mode')==='Entrega'&&!$('cAddr').value.trim())er='Coloca o endereço da entrega.';else if(val('mode')==='Local'&&!$('cMesa').value.trim())er='Coloca o número da mesa.';
   if(er){e.preventDefault();$('cErr').textContent=er}
+  else if($('locW').textContent){e.preventDefault();$('locW').scrollIntoView({block:'center',behavior:'smooth'})}
 });
 {let m=null;try{const u=new URL(location.href);m=u.searchParams.get('mesa');const hm=location.hash.match(/^#mesa-(\d+)$/);if(hm)m=hm[1];if(m)sessionStorage.setItem('mesa',m);else m=sessionStorage.getItem('mesa')}catch(e){}
  if(m&&/^\d{1,3}$/.test(m)){document.querySelector('input[name=mode][value=Local]').checked=true;$('cMesa').value=m;const t=$('mesaTag');t.textContent='Mesa '+m;t.classList.remove('hid')}}

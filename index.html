@@ -349,6 +349,13 @@ const $=id=>document.getElementById(id);
 const cart=[];
 const qtyOf=n=>cart.filter(x=>x.n===n).reduce((s,x)=>s+x.q,0);
 
+function spNow(){try{const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=t=>f.find(x=>x.type===t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),h:+g('hour')+(+g('minute'))/60}}catch(e){const n=new Date();return{d:n.getDay(),h:n.getHours()+n.getMinutes()/60}}}
+function inLunch(){const{d,h}=spNow(),o=[13,null,12,12,12,12,12][d];return o!==null&&h>=Math.max(12,o)&&h<15}
+const ALM={id:'almoco',tb:'Almoço R$ 20',n:'Almoço do Filhão!',d:'Cada hambúrguer por R$ 20, só das 12h às 15h.',it:[
+  {n:'Almoço: X-Filhotão (X-burguer)',d:'Hambúrguer de costela 130 g, queijo e maionese da casa.',p:20,img:'filhotao',add:1,alm:1},
+  {n:'Almoço: X-Paizão (X-salada)',d:'Hambúrguer de costela 130 g, queijo, alface, tomate, cebola roxa e maionese da casa.',p:20,img:'paizao',add:1,alm:1},
+  {n:'Almoço: X-Tiozão (cheddar e bacon)',d:'Hambúrguer de costela 130 g, cheddar cremoso, bacon crocante, cebola caramelizada e maionese da casa.',p:20,img:'tiozao',add:1,alm:1}]};
+if(inLunch())C.unshift(ALM);
 function drawMenu(){
   $('tabs').innerHTML=C.map((c,i)=>`<a class="tab${i?'':' on'}" href="#${c.id}">${c.tb||c.n}</a>`).join('');
   $('menu').innerHTML=C.map((c,ci)=>`<section class="cat" id="${c.id}"><div class="wrap"><h2>${c.n}</h2>${c.d?`<p class="cd">${c.d}</p>`:''}${c.it.map((x,ii)=>{if(x.h)return `<h3 class="sub2">${x.h}</h3>`;const q=qtyOf(x.n);return `<button class="it${x.img?'':' np'}" type="button" data-c="${ci}" data-i="${ii}"><span><h3>${x.n}${x.t?`<span class="tag">${x.t}</span>`:''}</h3>${x.d?`<p>${x.d}</p>`:''}<span class="pr">${x.v?'a partir de '+brl(minP(x)):brl(x.p)}</span>${x.loc?'<span class="lc">Só para comer no local</span>':x.nd?'<span class="lc">Não sai para entrega</span>':''}${q?`<span class="q">${q} no pedido</span>`:''}</span>${x.img?`<img src="img/${x.img}${x.sq?'-sq':''}.jpg" alt="${x.n}" loading="lazy" width="104" height="104">`:'<span class="plus" aria-hidden="true">+</span>'}</button>`}).join('')}</div></section>`).join('');
@@ -400,7 +407,7 @@ $('iAdd').onclick=()=>{
   if(cur.pick)o.push($('pk1').value+' + '+$('pk2').value);
   if(cur.acai){const c=[...document.querySelectorAll('input[name=cmp]:checked')].map(i=>i.value),f=[...document.querySelectorAll('input[name=fru]:checked')].map(i=>i.value);if(c.length)o.push('Complementos: '+c.join(', '));if(f.length)o.push('Frutas: '+f.join(', '))}
   if(cur.add){(cur.two||['']).forEach((t,b)=>{const a=[...document.querySelectorAll(`input[name=ad][data-b="${b}"]:checked`)].map(i=>ADD[+i.value][0]);if(a.length)o.push((t?'Adicionais '+t+(cur.pick?' ('+$('pk'+(b+1)).value+')':''):'Adicionais')+': '+a.join(', '))});if($('iCombo')&&$('iCombo').checked)o.push('COMBO: batata P + refri lata')}
-  cart.push({n:cur.n,u:unit(),q,o,obs:$('iObs').value.trim(),loc:!!cur.loc,nd:!!cur.nd});hide();drawMenu();watch();drawCart()};
+  cart.push({n:cur.n,u:unit(),q,o,obs:$('iObs').value.trim(),loc:!!cur.loc,nd:!!cur.nd,alm:!!cur.alm});hide();drawMenu();watch();drawCart()};
 $('menu').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)openItem(+b.dataset.c,+b.dataset.i)});
 
 const total=()=>cart.reduce((s,x)=>s+x.u*x.q,0);
@@ -433,7 +440,7 @@ function link(){
 }
 ['change','input'].forEach(ev=>$('ovCart').addEventListener(ev,()=>{$('cErr').textContent='';link()}));
 $('cSend').addEventListener('click',e=>{
-  let er='';if(!$('cName').value.trim())er='Coloca seu nome, por favor.';else if(val('mode')==='Entrega'&&!$('cAddr').value.trim())er='Coloca o endereço da entrega.';else if(val('mode')==='Local'&&!$('cMesa').value.trim())er='Coloca o número da mesa.';
+  let er='';if(!$('cName').value.trim())er='Coloca seu nome, por favor.';else if(val('mode')==='Entrega'&&!$('cAddr').value.trim())er='Coloca o endereço da entrega.';else if(val('mode')==='Local'&&!$('cMesa').value.trim())er='Coloca o número da mesa.';else if(cart.some(x=>x.alm)&&!inLunch())er='A promoção do almoço vale só das 12h às 15h. Tire os lanches do almoço do pedido.';
   if(er){e.preventDefault();$('cErr').textContent=er}
   else if($('locW').textContent){e.preventDefault();$('locW').scrollIntoView({block:'center',behavior:'smooth'})}
 });

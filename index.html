@@ -160,6 +160,7 @@ label.f{display:block;font-weight:600;font-size:15px;color:var(--mut);margin:18p
 .pix.hid,.pixn.hid{display:none}
 .pixn{font-size:13px;color:var(--mut);margin:6px 2px 0}
 .lc{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:3px}.ci p.lc{color:var(--mut)}
+.fee{display:flex;justify-content:space-between;font-size:15px;color:var(--mut);margin-top:8px}.fee.hid,.tot.hid{display:none}
 </style>
 </head>
 <body>
@@ -223,6 +224,8 @@ label.f{display:block;font-weight:600;font-size:15px;color:var(--mut);margin:18p
   <h2 id="cTitle">Seu pedido</h2>
   <div id="cList"></div>
   <div class="tot"><span>Total dos itens</span><span id="cTot"></span></div>
+  <div class="fee hid" id="feeRow"><span>Taxa de entrega (até 2 km)</span><span id="cFee"></span></div>
+  <div class="tot hid" id="grandRow"><span>Total com entrega</span><span id="cGrand"></span></div>
   <label class="f">Como você quer receber?</label>
   <div class="seg t3"><label><input type="radio" name="mode" value="Local"><span>Comer aqui</span></label><label><input type="radio" name="mode" value="Retirada" checked><span>Retirar</span></label><label><input type="radio" name="mode" value="Entrega"><span>Entrega</span></label></div>
   <div id="mesaBox" class="hid"><label class="f" for="cMesa">Número da mesa</label><input type="text" id="cMesa" inputmode="numeric" placeholder="Ex.: 5"></div>
@@ -231,7 +234,7 @@ label.f{display:block;font-weight:600;font-size:15px;color:var(--mut);margin:18p
   <div id="addrBox" class="hid">
     <label class="f" for="cAddr">Endereço com número e complemento</label>
     <input type="text" id="cAddr" autocomplete="street-address">
-    <p style="margin:6px 0 0;font-size:14px;color:var(--mut)">A taxa de entrega é combinada no WhatsApp.</p>
+    <p style="margin:6px 0 0;font-size:14px;color:var(--mut)">Entregamos até 2 km do Filhão, com taxa de R$ 5,00. Demais regiões: consulte pelo WhatsApp.</p>
   </div>
   <label class="f">Pagamento</label>
   <div class="seg t3"><label><input type="radio" name="pay" value="Pix" checked><span>Pix</span></label><label><input type="radio" name="pay" value="Cartão"><span>Cartão</span></label><label><input type="radio" name="pay" value="Dinheiro"><span>Dinheiro</span></label></div>
@@ -394,7 +397,7 @@ function unit(){let u=cur.v?cur.v[vi()][1]:cur.p;if(cur.add){if($('iCombo')&&$('
 function upItem(){
   if(cur.acai){const L=limits();$('cmpL').textContent=`Complementos (até ${L.c})`;$('fruL').textContent=`Frutas (até ${L.f})`;
     [['cmp',L.c],['fru',L.f]].forEach(([n,m])=>{const ch=[...document.querySelectorAll(`input[name=${n}]:checked`)];ch.slice(m).forEach(i=>i.checked=false)})}
-  $('iQ').textContent=q;$('iAdd').textContent='Adicionar · '+brl(unit()*q)}
+  $('iPrice').textContent=brl(unit());$('iQ').textContent=q;$('iAdd').textContent='Adicionar · '+brl(unit()*q)}
 $('iPick').addEventListener('change',e=>{
   if(cur.acai&&(e.target.name==='cmp'||e.target.name==='fru')){const L=limits(),m=e.target.name==='cmp'?L.c:L.f;if(document.querySelectorAll(`input[name=${e.target.name}]:checked`).length>m){e.target.checked=false;$('iErr').textContent=`Máximo de ${m} ${e.target.name==='cmp'?'complementos':(m>1?'frutas':'fruta')} nesse tamanho.`;return}}
   $('iErr').textContent='';upItem()});
@@ -410,7 +413,7 @@ $('iAdd').onclick=()=>{
   cart.push({n:cur.n,u:unit(),q,o,obs:$('iObs').value.trim(),loc:!!cur.loc,nd:!!cur.nd,alm:!!cur.alm});hide();drawMenu();watch();drawCart()};
 $('menu').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)openItem(+b.dataset.c,+b.dataset.i)});
 
-const total=()=>cart.reduce((s,x)=>s+x.u*x.q,0);
+const total=()=>cart.reduce((s,x)=>s+x.u*x.q,0),FEE=5;
 function drawCart(){
   const n=cart.reduce((s,x)=>s+x.q,0);
   $('bar').classList.toggle('on',n>0);
@@ -430,11 +433,12 @@ function link(){
   const mode=val('mode'),pay=val('pay');
   $('addrBox').classList.toggle('hid',mode!=='Entrega');
   $('mesaBox').classList.toggle('hid',mode!=='Local');
+  {const e=mode==='Entrega';$('feeRow').classList.toggle('hid',!e);$('grandRow').classList.toggle('hid',!e);$('cFee').textContent=brl(FEE);$('cGrand').textContent=brl(total()+FEE)}
   {const U=a=>[...new Set(a)],lo=mode!=='Local'?U(cart.filter(x=>x.loc).map(x=>x.n)):[],nd=mode==='Entrega'?U(cart.filter(x=>x.nd).map(x=>x.n)):[];const w=[];if(lo.length)w.push(`${lo.join(', ')}: só para comer no local. Escolha "Comer aqui" ou tire do pedido.`);if(nd.length)w.push(`${nd.join(', ')}: não sai para entrega. Escolha "Comer aqui" ou "Retirar", ou tire do pedido.`);$('locW').textContent=w.join(' ')}
   $('trocoBox').classList.toggle('hid',pay!=='Dinheiro');
   $('pixBox').classList.toggle('hid',pay!=='Pix');$('pixN').classList.toggle('hid',pay!=='Pix');
   const L=cart.map(x=>`• ${x.q}x ${x.n} — ${brl(x.u*x.q)}`+(x.o&&x.o.length?x.o.map(t=>`\n   ${t}`).join(''):'')+(x.obs?`\n   Obs.: ${x.obs}`:'')).join('\n');
-  let m=`Olá, Filhão! Quero fazer um pedido:\n\n${L}\n\n*Total: ${brl(total())}*\n\nNome: ${$('cName').value.trim()}\n${mode==='Entrega'?'*ENTREGA* em: '+$('cAddr').value.trim():mode==='Local'?'*COMER NO LOCAL* · Mesa '+$('cMesa').value.trim():'*RETIRADA* no balcão'}\nPagamento: ${pay}`;
+  let m=`Olá, Filhão! Quero fazer um pedido:\n\n${L}\n\n${mode==='Entrega'?`Itens: ${brl(total())}\nTaxa de entrega (até 2 km): ${brl(FEE)}\n*Total: ${brl(total()+FEE)}*`:`*Total: ${brl(total())}*`}\n\nNome: ${$('cName').value.trim()}\n${mode==='Entrega'?'*ENTREGA* em: '+$('cAddr').value.trim():mode==='Local'?'*COMER NO LOCAL* · Mesa '+$('cMesa').value.trim():'*RETIRADA* no balcão'}\nPagamento: ${pay}`;
   if(pay==='Dinheiro'&&$('cTroco').value.trim())m+=` (troco pra R$ ${$('cTroco').value.trim()})`;
   $('cSend').href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 }
